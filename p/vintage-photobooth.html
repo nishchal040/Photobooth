@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Sepia &amp; Monochrome Film Photo Booth + Analog Guide — Photobooth Studio</title>
+    <meta name="description" content="Create retro 35mm sepia and black-and-white film strips online, plus an analog guide covering directional lighting, contrast balance, and classic 1960s–70s booth aesthetics.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#8D6E63">
+    <link rel="canonical" href="https://photobooth.app/p/vintage-photobooth">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Vintage Sepia &amp; Monochrome Film Photo Booth + Analog Guide">
+    <meta property="og:description" content="Shoot retro sepia or high-contrast B&W 35mm film strips in your browser and learn classic analog portrait lighting.">
+    <meta property="og:image" content="https://photobooth.app/assets/demo-strip-2.jpg">
+    <meta property="og:url" content="https://photobooth.app/p/vintage-photobooth">
+    <meta property="og:site_name" content="Photobooth Studio">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chewy&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=3">
+
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Vintage Sepia & Monochrome Photo Booth Aesthetics Guide",
+        "description": "How silver-halide contrast, sepia toning, and directional side light recreate classic mid-century chemical photo booth strips.",
+        "author": { "@type": "Organization", "name": "Photobooth Studio" },
+        "publisher": { "@type": "Organization", "name": "Photobooth Studio" },
+        "dateModified": "2026-11-29",
+        "mainEntityOfPage": "https://photobooth.app/p/vintage-photobooth"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between Vintage Sepia and B&W filters here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "B&W applies pure grayscale luminance conversion for crisp monochrome contrast, while Vintage layers warm sepia toning with a 1.1x contrast boost to mimic aged silver-gelatin prints."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
+</head>
+<body>
+    <div class="main">
+        <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="separator">/</span>
+            <a href="/guides">Guides</a>
+            <span class="separator">/</span>
+            <span aria-current="page">Vintage Film Studio</span>
+        </nav>
+
+        <header class="app-header">
+            <div class="brand-container">
+                <a href="/" title="Back to Photobooth Studio" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;">
+                    <img src="/assets/logo.svg" alt="Photobooth Studio Logo" class="brand-logo" width="44" height="44">
+                    <div class="title-wrap">
+                        <h1>Vintage Film Booth <span class="badge">Analog 35mm</span></h1>
+                        <p class="subtitle">Retro sepia &amp; monochrome film strips with analog portrait lighting tips</p>
+                    </div>
+                </a>
+            </div>
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <a href="/" class="site-nav-link">Studio</a>
+                <a href="/guides" class="site-nav-link active">Guides</a>
+                <a href="/about" class="site-nav-link">About</a>
+                <a href="/contact" class="site-nav-link">Contact</a>
+                <a href="/privacy-policy" class="site-nav-link">Privacy</a>
+            </nav>
+        </header>
+
+        <main class="app-content">
+            <section class="studio-section" aria-label="Vintage Photo Booth Studio">
+                <div class="modes-selection-container">
+                    <div class="modes-header">
+                        <span class="modes-label">Format Customizer &amp; Text Settings:</span>
+                        <div class="modes-tabs-scroller" role="tablist">
+                            <button class="mode-tab active" data-mode="strip" role="tab" aria-selected="true" type="button">35mm Strip</button>
+                            <button class="mode-tab" data-mode="newspaper" role="tab" aria-selected="false" type="button">Newspaper</button>
+                            <button class="mode-tab" data-mode="polaroid" role="tab" aria-selected="false" type="button">Polaroid</button>
+                            <button class="mode-tab" data-mode="yearbook" role="tab" aria-selected="false" type="button">90s Yearbook</button>
+                            <button class="mode-tab" data-mode="movie" role="tab" aria-selected="false" type="button">Classic Movie</button>
+                        </div>
+                    </div>
+                    <div class="mode-customizer-bar" id="mode-customizer-bar"></div>
+                </div>
+
+                <nav id="filters" aria-label="Photo Filter Selection">
+                    <span class="filter-label">Filters:</span>
+                    <button class="filter-btn" data-filter="none">Normal</button>
+                    <button class="filter-btn active" data-filter="sepia(1) contrast(1.1)">Vintage Sepia</button>
+                    <button class="filter-btn" data-filter="grayscale(1)">Monochrome B&amp;W</button>
+                    <button class="filter-btn" data-filter="contrast(1.4) brightness(1.1)">High Contrast</button>
+                    <button class="filter-btn" data-filter="brightness(1.25) saturate(1.2)">Bright</button>
+                </nav>
+
+                <div class="container">
+                    <aside class="photostrip-wrapper" aria-label="Captured Photo Output" id="studio-output-aside">
+                        <div class="photostrip-header">
+                            <span class="strip-brand"><span id="output-mode-label">VINTAGE STRIP</span></span>
+                            <div class="header-right-tools">
+                                <button type="button" id="toggle-demo-btn" class="btn-demo-badge">
+                                    <span class="demo-dot"></span>
+                                    <span id="demo-badge-text">Sample Demo</span>
+                                </button>
+                                <span id="photo-count-badge" class="strip-count">0/4</span>
+                            </div>
+                        </div>
+                        <div id="photos" class="photostrip-frame">
+                            <div class="empty-placeholder"><span>Loading preview...</span></div>
+                        </div>
+                    </aside>
+
+                    <article class="preview-card" aria-label="Camera Viewfinder">
+                        <div class="video-wrapper">
+                            <video id="camera" autoplay playsinline title="Live Camera Feed"></video>
+                            <div id="viewfinder-hud" class="viewfinder-hud"></div>
+                            <div id="flash-overlay" class="flash-effect" aria-hidden="true"></div>
+                            <div id="countdown-overlay" class="countdown-overlay hidden" aria-live="assertive">3</div>
+                            <div id="camera-status" class="camera-status hidden">
+                                <p id="camera-error-msg">Camera permissions required</p>
+                                <button id="retry-camera-btn" class="btn-mini">Retry Camera</button>
+                            </div>
+                        </div>
+
+                        <div class="btns-toolbar">
+                            <button id="flip-btn" class="flip-btn" aria-label="Flip Camera or Mirror Toggle">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
+                            </button>
+                            <button id="timer-toggle" class="btn-secondary" aria-label="Toggle 3-second countdown timer">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M12 2v3"/></svg>
+                                <span id="timer-label">Off</span>
+                            </button>
+                            <label for="upload-photo-input" class="btn-secondary" style="cursor: pointer;">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                <span>Upload</span>
+                                <input type="file" id="upload-photo-input" accept="image/*" style="display: none;">
+                            </label>
+                            <button id="snap" class="btn-snap" aria-label="Capture Photo">Cheese! (Pose 1/4)</button>
+                            <button id="reset-btn" class="btn-secondary">Retake</button>
+                            <button id="download" class="btn-download">Download</button>
+                        </div>
+                        <canvas id="canvas" style="display:none;"></canvas>
+                    </article>
+                </div>
+            </section>
+
+            <article class="seo-article">
+                <section class="seo-card">
+                    <h2>How Analog Film &amp; Monochrome Booths Work</h2>
+                    <div class="editorial-prose">
+                        <p class="lead">
+                            Long before digital sensors, Anatol Josepho's 1925 Photomaton booths produced wet-processed silver-gelatin strips using a single vertical flash bulb and chemical developer baths inside the cabinet. Today, vintage sepia and black-and-white strips remain timeless because removing color puts all attention on expression, tonal contrast, and shape.
+                        </p>
+
+                        <h3>1. Lighting for Monochrome &amp; Sepia Portraits</h3>
+                        <p>
+                            Flat lighting works well for bright color filters, but monochrome and sepia portraits shine with <strong>directional contrast</strong>. Instead of placing a light dead-center in front of your face, position a window or desk lamp roughly 30 to 45 degrees off to one side. One cheek catches crisp highlights while the opposite side falls into gentle shadow—creating immediate sculptural depth across every frame of a 4-cut strip.
+                        </p>
+
+                        <h3>2. Choosing Between Monochrome B&amp;W and Vintage Sepia</h3>
+                        <ul>
+                            <li><strong>Monochrome B&amp;W (<code>grayscale(1)</code>):</strong> Best for sharp editorial portraits, Newspaper front pages, and high-contrast studio shots against dark clothing.</li>
+                            <li><strong>Vintage Sepia (<code>sepia(1) contrast(1.1)</code>):</strong> Replaces pure blacks and whites with warm chestnut midtones and cream highlights, evoking 1960s–70s darkroom prints and rustic wedding keepsakes.</li>
+                        </ul>
+
+                        <h3>3. Archival Printing on Matte Stock</h3>
+                        <p>
+                            Glossy paper makes modern prints pop, but matte or cotton rag cardstock (220–300gsm) makes Vintage Sepia strips and Retro Newspaper editions feel genuinely tactile. Set your printer's color profile to grayscale or photo matte and avoid oversaturated auto-enhance toggles in your OS print dialog.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="seo-card">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="seo-faq-section">
+                        <div class="faq-item">
+                            <button class="faq-item-question" type="button">
+                                <span>What is the difference between Vintage Sepia and Monochrome B&amp;W?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-item-answer">
+                                <p>Monochrome B&amp;W converts pixels strictly to neutral gray shades, while Vintage Sepia adds warm amber-brown toning and slightly boosted contrast for an aged chemical-print feel.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-item-question" type="button">
+                                <span>Does the selected filter save into my downloaded PNG?</span>
+                                <span class="faq-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="faq-item-answer">
+                                <p>Yes! Both the live preview and the final HTML5 Canvas PNG export bake in your active filter across all four frames.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="seo-card seo-related-hub">
+                    <h2>Related Studio Guides</h2>
+                    <div class="seo-pills-grid">
+                        <a href="/guides" class="seo-pill">All Guides</a>
+                        <a href="/p/y2k-photobooth" class="seo-pill">Y2K Digicam &amp; Flash</a>
+                        <a href="/p/korean-photobooth" class="seo-pill">Korean 4-Cut Studio</a>
+                        <a href="/p/3-photo-strip-maker" class="seo-pill">2×6 &amp; 4×6 Print Guide</a>
+                        <a href="/p/digital-polaroid-photobooth" class="seo-pill">Instant Polaroid Guide</a>
+                        <a href="/" class="seo-pill">Main 10-Mode Studio</a>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="app-footer">
+            <nav class="footer-nav" aria-label="Footer Navigation">
+                <a href="/">Home Studio</a>
+                <a href="/guides">Guides</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/sitemap.xml">XML Sitemap</a>
+            </nav>
+            <p>Photobooth Studio — Privacy-first browser application. Photos remain 100% local on your device.</p>
+            <p class="footer-credit">Maintained by <a href="https://weboraco.vercel.app/" target="_blank" rel="noopener noreferrer">Weboraco</a></p>
+        </footer>
+    </div>
+
+    <script>
+        window.PHOTOBOOTH_CONFIG = {
+            slug: "vintage-photobooth",
+            defaultMode: "strip",
+            defaultFilter: "sepia(1) contrast(1.1)",
+            stripStamp: "RETRO FILM STUDIO",
+            themeColor: "#8D6E63"
+        };
+    </script>
+    <script src="/script.js?v=3"></script>
+</body>
+</html>
