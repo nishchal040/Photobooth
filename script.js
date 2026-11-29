@@ -40,21 +40,21 @@ const uploadPhotoInput = document.getElementById("upload-photo-input");
 
 // Authentic high-fidelity demo assets extracted from reference templates
 const DEMO_IMAGES = {
-    newspaper: "assets/demo-newspaper.jpg",
-    y2k: "assets/demo-y2k.jpg",
-    movie: "assets/demo-movie.jpg",
-    yearbook: "assets/demo-portrait.jpg",
-    album: "assets/demo-album.jpg",
+    newspaper: "/assets/demo-newspaper.jpg",
+    y2k: "/assets/demo-y2k.jpg",
+    movie: "/assets/demo-movie.jpg",
+    yearbook: "/assets/demo-portrait.jpg",
+    album: "/assets/demo-album.jpg",
     strip: [
-        "assets/demo-strip-1.jpg",
-        "assets/demo-strip-2.jpg",
-        "assets/demo-strip-3.jpg",
-        "assets/demo-strip-4.jpg"
+        "/assets/demo-strip-1.jpg",
+        "/assets/demo-strip-2.jpg",
+        "/assets/demo-strip-3.jpg",
+        "/assets/demo-strip-4.jpg"
     ],
-    breakingnews: "assets/demo-news.jpg",
-    tradingcard: "assets/demo-tradingcard.jpg",
-    comic: "assets/demo-comic.jpg",
-    polaroid: "assets/demo-polaroid.jpg"
+    breakingnews: "/assets/demo-news.jpg",
+    tradingcard: "/assets/demo-tradingcard.jpg",
+    comic: "/assets/demo-comic.jpg",
+    polaroid: "/assets/demo-polaroid.jpg"
 };
 
 // 10 Viral Studio Modes Configuration
@@ -256,11 +256,12 @@ if (config.themeColor) {
  * Initialize / Start Webcam Feed
  */
 async function startCamera() {
+    if (!camera) return;
     if (currentStream) {
         currentStream.getTracks().forEach(track => track.stop());
     }
 
-    cameraStatus.classList.add("hidden");
+    if (cameraStatus) cameraStatus.classList.add("hidden");
 
     try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -283,26 +284,32 @@ async function startCamera() {
 
     } catch (err) {
         console.error("Camera access error:", err);
-        cameraStatus.classList.remove("hidden");
-        cameraErrorMsg.textContent = "Camera access denied or unavailable. Please enable camera permissions.";
+        if (cameraStatus) cameraStatus.classList.remove("hidden");
+        if (cameraErrorMsg) cameraErrorMsg.textContent = "Camera access denied or unavailable. You can still upload a photo from your device or check browser permissions.";
     }
 }
 
 // Flip Camera / Mirror Toggle
-flipBtn.addEventListener("click", () => {
-    facingMode = (facingMode === "user") ? "environment" : "user";
-    startCamera();
-});
+if (flipBtn) {
+    flipBtn.addEventListener("click", () => {
+        facingMode = (facingMode === "user") ? "environment" : "user";
+        startCamera();
+    });
+}
 
 // Retry Camera Button
-retryCameraBtn.addEventListener("click", startCamera);
+if (retryCameraBtn) {
+    retryCameraBtn.addEventListener("click", startCamera);
+}
 
 // Timer Toggle Button
-timerToggleBtn.addEventListener("click", () => {
-    isTimerActive = !isTimerActive;
-    timerLabel.textContent = isTimerActive ? "3s ON" : "Off";
-    timerToggleBtn.style.borderColor = isTimerActive ? "var(--primary-color)" : "#E2E8F0";
-});
+if (timerToggleBtn) {
+    timerToggleBtn.addEventListener("click", () => {
+        isTimerActive = !isTimerActive;
+        if (timerLabel) timerLabel.textContent = isTimerActive ? "3s ON" : "Off";
+        timerToggleBtn.style.borderColor = isTimerActive ? "var(--primary-color)" : "#E2E8F0";
+    });
+}
 
 /**
  * Synthesizer for Retro Shutter Click Sound (Web Audio API)
@@ -760,7 +767,7 @@ function resetPhotostrip() {
     renderViewfinderHud();
 }
 
-resetBtn.addEventListener("click", resetPhotostrip);
+if (resetBtn) resetBtn.addEventListener("click", resetPhotostrip);
 
 /**
  * Handle Snap Photo Event
@@ -830,13 +837,13 @@ function executePhotoCapture() {
     renderPreviewOutput();
 }
 
-snapBtn.addEventListener("click", handleSnap);
+if (snapBtn) snapBtn.addEventListener("click", handleSnap);
 
 /**
- * Render the Cap/**
  * Render the Captured Output in `#photos` Preview Frame
  */
 function renderPreviewOutput() {
+    if (!photosDiv) return;
     photosDiv.innerHTML = "";
 
     const hasUserPhoto = capturedPhotos.length > 0 && !isDemoMode;
@@ -850,19 +857,19 @@ function renderPreviewOutput() {
             imgSrc = pic ? pic.dataURL : "";
         } else if (isDemoMode) {
             if (currentMode === "strip") {
-                imgSrc = DEMO_IMAGES.strip[poseIndex] || "assets/demo-strip-1.jpg";
+                imgSrc = DEMO_IMAGES.strip[poseIndex] || "/assets/demo-strip-1.jpg";
             } else if (currentMode === "yearbook") {
                 const ybDemo = [
-                    "assets/demo-strip-1.jpg",
-                    "assets/demo-strip-2.jpg",
-                    "assets/demo-polaroid.jpg",
-                    "assets/demo-strip-4.jpg"
+                    "/assets/demo-strip-1.jpg",
+                    "/assets/demo-strip-2.jpg",
+                    "/assets/demo-polaroid.jpg",
+                    "/assets/demo-strip-4.jpg"
                 ];
-                imgSrc = ybDemo[poseIndex] || "assets/demo-portrait.jpg";
+                imgSrc = ybDemo[poseIndex] || "/assets/demo-portrait.jpg";
             } else if (currentMode === "y2k") {
-                imgSrc = "assets/demo-y2k.jpg";
+                imgSrc = "/assets/demo-y2k.jpg";
             } else {
-                imgSrc = DEMO_IMAGES[currentMode] || "assets/demo-portrait.jpg";
+                imgSrc = DEMO_IMAGES[currentMode] || "/assets/demo-portrait.jpg";
             }
         }
 
@@ -914,9 +921,9 @@ function renderPreviewOutput() {
             </div>
         `;
     } else if (currentMode === "y2k") {
-        const mini1 = hasUserPhoto ? firstPhoto : "assets/demo-strip-2.jpg";
-        const mini2 = hasUserPhoto ? firstPhoto : "assets/demo-strip-1.jpg";
-        const mini3 = hasUserPhoto ? firstPhoto : "assets/demo-strip-3.jpg";
+        const mini1 = hasUserPhoto ? firstPhoto : "/assets/demo-strip-2.jpg";
+        const mini2 = hasUserPhoto ? firstPhoto : "/assets/demo-strip-1.jpg";
+        const mini3 = hasUserPhoto ? firstPhoto : "/assets/demo-strip-3.jpg";
         photosDiv.innerHTML = `
             <div class="preview-template-frame">
                 <div class="preview-card-styled preview-y2k">
@@ -1181,7 +1188,7 @@ function renderPreviewOutput() {
  * =========================================================================
  */
 
-downloadBtn.addEventListener("click", () => {
+if (downloadBtn) downloadBtn.addEventListener("click", () => {
     const exportCanvas = document.createElement("canvas");
     const ctx = exportCanvas.getContext("2d");
 
@@ -1212,10 +1219,10 @@ downloadBtn.addEventListener("click", () => {
             ];
         } else {
             sources = [
-                "assets/demo-strip-1.jpg",
-                "assets/demo-strip-2.jpg",
-                "assets/demo-polaroid.jpg",
-                "assets/demo-strip-4.jpg"
+                "/assets/demo-strip-1.jpg",
+                "/assets/demo-strip-2.jpg",
+                "/assets/demo-polaroid.jpg",
+                "/assets/demo-strip-4.jpg"
             ];
         }
 
@@ -1226,7 +1233,7 @@ downloadBtn.addEventListener("click", () => {
         return;
     }
 
-    const demoSrc = DEMO_IMAGES[currentMode] || "assets/demo-portrait.jpg";
+    const demoSrc = DEMO_IMAGES[currentMode] || "/assets/demo-portrait.jpg";
     const photoSrc = (capturedPhotos.length > 0 && !isDemoMode) ? capturedPhotos[0].dataURL : demoSrc;
 
     const img = new Image();
@@ -1582,6 +1589,7 @@ function renderStripCanvas(canvas, ctx, images) {
 
         if (img) {
             ctx.save();
+            if (currentFilter && currentFilter !== "none") ctx.filter = currentFilter;
             ctx.drawImage(img, photoX, py, photoW, photoH);
             ctx.restore();
         }
@@ -2045,19 +2053,30 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
  * Initialize Preset Filters & UI Configuration
  */
 function initializeConfigPreset() {
-    switchMode("newspaper");
+    if (camera && photosDiv) {
+        const targetMode = urlParams.get("mode") || config.defaultMode || "newspaper";
+        switchMode(MODES[targetMode] ? targetMode : "newspaper");
 
-    // Apply preset filter if specified
-    if (initialFilter && initialFilter !== "none") {
-        currentFilter = initialFilter;
-        camera.style.filter = currentFilter;
+        if (config.stripStamp && currentMode === "strip") {
+            modeOptions.stamp = config.stripStamp;
+            const stampInput = document.getElementById("cfg-stamp");
+            if (stampInput) stampInput.value = config.stripStamp;
+            renderPreviewOutput();
+        }
 
-        filterButtons.forEach(btn => {
-            if (btn.dataset.filter === initialFilter) {
-                filterButtons.forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-            }
-        });
+        // Apply preset filter if specified
+        if (initialFilter && initialFilter !== "none") {
+            currentFilter = initialFilter;
+            camera.style.filter = currentFilter;
+
+            filterButtons.forEach(btn => {
+                if (btn.dataset.filter === initialFilter) {
+                    filterButtons.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                }
+            });
+            renderPreviewOutput();
+        }
     }
 
     // Interactive FAQ Accordion setup
@@ -2074,10 +2093,57 @@ function initializeConfigPreset() {
             }
         });
     });
+
+    initCookieConsentBanner();
+}
+
+/**
+ * Lightweight GDPR / AdSense Cookie Consent Notice
+ */
+function initCookieConsentBanner() {
+    const CONSENT_KEY = "pb_cookie_consent_v1";
+    try {
+        if (localStorage.getItem(CONSENT_KEY)) return;
+    } catch (e) {
+        return;
+    }
+
+    const banner = document.createElement("aside");
+    banner.className = "cookie-consent-banner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-label", "Cookie and Privacy Notice");
+    banner.innerHTML = `
+        <div class="cookie-consent-inner">
+            <p class="cookie-consent-text">
+                <strong>Privacy &amp; Cookies:</strong> All photos stay 100% local on your device and are never uploaded. We use essential storage and, where enabled, third-party cookies (such as Google AdSense) to support free hosting. Read our <a href="/privacy-policy">Privacy Policy</a>.
+            </p>
+            <div class="cookie-consent-actions">
+                <button type="button" class="cookie-btn-secondary" id="cookie-essential-btn">Essential Only</button>
+                <button type="button" class="cookie-btn-primary" id="cookie-accept-btn">Accept All</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(banner);
+
+    const saveAndClose = (choice) => {
+        try {
+            localStorage.setItem(CONSENT_KEY, choice);
+        } catch (e) {
+            // ignore storage failure
+        }
+        banner.remove();
+    };
+
+    const acceptBtn = document.getElementById("cookie-accept-btn");
+    const essentialBtn = document.getElementById("cookie-essential-btn");
+    if (acceptBtn) acceptBtn.addEventListener("click", () => saveAndClose("all"));
+    if (essentialBtn) essentialBtn.addEventListener("click", () => saveAndClose("essential"));
 }
 
 // Run configuration initialization
 initializeConfigPreset();
 
-// Initialize Camera on Load
-startCamera();
+// Initialize Camera on Load (only on pages with camera studio)
+if (camera) {
+    startCamera();
+}

@@ -2,7 +2,6 @@
     RewriteEngine On
     RewriteBase /
 
-    # Disable MultiViews to avoid conflicts with mod_rewrite
     Options -MultiViews
 
     # 1. Redirect /index.html to root /
@@ -13,12 +12,17 @@
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.+)/index\.html[\s?] [NC]
     RewriteRule ^(.+)/index\.html$ /$1/ [R=301,L]
 
-    # 3. Externally redirect any request with .html extension to clean URL (301 Permanent Redirect)
-    # Using %{THE_REQUEST} ensures internal rewrites don't trigger an infinite redirect loop
+    # 3. Consolidated /p/ doorway redirects
+    RewriteRule ^p/(birthday-photobooth|party-photo-strip-maker|graduation-photobooth|baby-shower-photobooth|bachelorette-photobooth|valentines-photobooth|christmas-photobooth)(\.html)?$ /p/wedding-photobooth [R=301,L]
+    RewriteRule ^p/(sepia-photostrip-maker|black-and-white-photobooth)(\.html)?$ /p/vintage-photobooth [R=301,L]
+    RewriteRule ^p/(retro-90s-photobooth|cyberpop-photobooth|halloween-photobooth)(\.html)?$ /p/y2k-photobooth [R=301,L]
+    RewriteRule ^p/(free-online-webcam-photobooth|virtual-photobooth)(\.html)?$ / [R=301,L]
+
+    # 4. Externally redirect any request with .html extension to clean URL
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.+?)\.html[\s?] [NC]
     RewriteRule ^(.+?)\.html$ /$1 [R=301,L]
 
-    # 4. Internally rewrite clean URLs back to their corresponding .html files
+    # 5. Internally rewrite clean URLs back to their corresponding .html files
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}\.html -f
     RewriteRule ^(.*)$ $1.html [NC,L]

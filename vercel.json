@@ -1,4 +1,20 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/p/birthday-photobooth", "destination": "/p/wedding-photobooth", "permanent": true },
+    { "source": "/p/party-photo-strip-maker", "destination": "/p/wedding-photobooth", "permanent": true },
+    { "source": "/p/graduation-photobooth", "destination": "/p/wedding-photobooth", "permanent": true },
+    { "source": "/p/baby-shower-photobooth", "destination": "/p/wedding-photobooth", "permanent": true },
+    { "source": "/p/bachelorette-photobooth", "destination": "/p/wedding-photobooth", "permanent": true },
+    { "source": "/p/valentines-photobooth", "destination": "/p/wedding-photobooth", "permanent": true },
+    { "source": "/p/halloween-photobooth", "destination": "/p/y2k-photobooth", "permanent": true },
+    { "source": "/p/christmas-photobooth", "destination": "/p/wedding-photobooth", "permanent": true },
+    { "source": "/p/sepia-photostrip-maker", "destination": "/p/vintage-photobooth", "permanent": true },
+    { "source": "/p/black-and-white-photobooth", "destination": "/p/vintage-photobooth", "permanent": true },
+    { "source": "/p/retro-90s-photobooth", "destination": "/p/y2k-photobooth", "permanent": true },
+    { "source": "/p/cyberpop-photobooth", "destination": "/p/y2k-photobooth", "permanent": true },
+    { "source": "/p/free-online-webcam-photobooth", "destination": "/", "permanent": true },
+    { "source": "/p/virtual-photobooth", "destination": "/", "permanent": true }
+  ]
 }
