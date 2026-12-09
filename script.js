@@ -594,11 +594,11 @@ function attachCustomizerListeners() {
     const rerollSuperlativeBtn = document.getElementById("btn-reroll-superlative");
     if (rerollSuperlativeBtn) {
         rerollSuperlativeBtn.addEventListener("click", () => {
-            const list = MODES.yearbook.superlatives;
-            const random = list[Math.floor(Math.random() * list.length)];
-            modeOptions.superlative = random;
-            const select = document.getElementById("cfg-superlative");
-            if (select) select.value = random;
+            const shuffled = [...MODES.yearbook.superlatives].sort(() => Math.random() - 0.5);
+            modeOptions.sup1 = shuffled[0];
+            modeOptions.sup2 = shuffled[1];
+            modeOptions.sup3 = shuffled[2];
+            modeOptions.sup4 = shuffled[3];
             renderPreviewOutput();
         });
     }
@@ -639,7 +639,7 @@ function renderViewfinderHud() {
                 <span>[● REC] 00:04:24</span>
                 <span>[■■■] SD 512MB</span>
             </div>
-            <div class="hud-y2k-timestamp">${modeOptions.year || "'04  10  08"}</div>
+            <div class="hud-y2k-timestamp">${modeOptions.dateStamp || "OCT 06 2004"}</div>
         `;
     } else if (currentMode === "strip") {
         const nextPrompt = MODES.strip.posePrompts[count] || "DONE!";
@@ -1423,7 +1423,7 @@ function renderY2KCanvas(canvas, ctx, img) {
     ctx.fillStyle = "#FF7A00";
     ctx.shadowColor = "#FF7A00";
     ctx.shadowBlur = 10;
-    ctx.fillText(`${modeOptions.year || "'04  10  08"}  ${modeOptions.time || "14:24"}`, 765, 560);
+    ctx.fillText(`${modeOptions.dateStamp || "OCT 06 2004"}  ${modeOptions.time || "14:24"}`, 765, 560);
     ctx.shadowBlur = 0;
 
     // Corner Y2K Sparks
@@ -1515,7 +1515,7 @@ function renderYearbookCanvas(canvas, ctx, images) {
     ctx.textAlign = "center";
     ctx.font = "bold 38px 'Playfair Display', Georgia, serif";
     ctx.fillStyle = "#261E16";
-    ctx.fillText(modeOptions.school || "Riverside High School", 375, 82);
+    ctx.fillText(modeOptions.schoolName || modeOptions.school || "Riverside High School", 375, 82);
 
     // Subheader Class Year
     ctx.font = "bold 17px 'Outfit', sans-serif";
@@ -1540,6 +1540,7 @@ function renderYearbookCanvas(canvas, ctx, images) {
         const img = images[idx] || images[0];
         if (img) {
             ctx.save();
+            if (currentFilter && currentFilter !== "none") ctx.filter = currentFilter;
             ctx.drawImage(img, item.x, item.y, item.w, item.h);
             ctx.restore();
         }
@@ -2115,7 +2116,7 @@ function initCookieConsentBanner() {
     banner.innerHTML = `
         <div class="cookie-consent-inner">
             <p class="cookie-consent-text">
-                <strong>Privacy &amp; Cookies:</strong> All photos stay 100% local on your device and are never uploaded. We use essential storage and, where enabled, third-party cookies (such as Google AdSense) to support free hosting. Read our <a href="/privacy-policy">Privacy Policy</a>.
+                <strong>Privacy &amp; Cookies:</strong> All photos stay 100% local on your device and are never uploaded. We use essential storage and, where enabled, third-party cookies (such as Google AdSense) to support free hosting. Read our <a href="/privacy-policy.html">Privacy Policy</a>.
             </p>
             <div class="cookie-consent-actions">
                 <button type="button" class="cookie-btn-secondary" id="cookie-essential-btn">Essential Only</button>
